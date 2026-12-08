@@ -1,4 +1,4 @@
-# ![Shivam Singh](./profile-name.svg)
+# ![Shivam Singh](https://github.com/shivambegins/shivambegins/raw/da0eeb2db8d8846ae036ba4b3c401fb4cb2574ac/profile-name.svg)
 
 **B.Tech Computer Science student and full-stack developer**
 
