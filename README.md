@@ -1,4 +1,4 @@
-# ![Hi, I’m Shivam Singh](https://github.com/shivambegins/shivambegins/raw/c94692d708d17b37aa8e6d937ccf63d01b4a183a/profile-name.svg)
+# ![Hi, I’m Shivam Singh](https://github.com/shivambegins/shivambegins/raw/7ccc31c44b5fb1034cf86ef8cea6161b2ed88cda/profile-name.svg)
 
 **B.Tech Computer Science student and full-stack developer**
 
