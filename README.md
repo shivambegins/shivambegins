@@ -1,4 +1,4 @@
-# Shivam Singh
+# ![Shivam Singh](./profile-name.svg)
 
 **B.Tech Computer Science student and full-stack developer**
 
