@@ -1,24 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title">
-  <title id="title">Shivam Singh</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="166" viewBox="0 0 1200 166" role="img" aria-labelledby="title">
+  <title id="title">Hi, I’m Shivam Singh</title>
   <style>
-    .name {
-      fill: #1f2328;
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      font-size: 86px;
-      font-weight: 700;
-      letter-spacing: -3px;
-      animation: enter 620ms cubic-bezier(.2, .72, .3, 1) both;
-    }
+    svg { --ink: #1f2328; --muted: #59636e; --pen: #8b5817; }
+    text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .hello { font-size: 43px; font-weight: 525; letter-spacing: -.8px; fill: var(--muted); }
+    .name { font-size: 86px; font-weight: 700; letter-spacing: -3px; fill: var(--ink); animation: enter 540ms 70ms ease-out both; }
+    .face { color: var(--pen); }
+    .smile { stroke-dasharray: 1; animation: draw 380ms 240ms ease-out both; }
     @keyframes enter {
-      from { opacity: .48; transform: translateY(10px); }
+      from { opacity: .52; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
     @media (prefers-color-scheme: dark) {
-      .name { fill: #e6edf3; }
+      svg { --ink: #e6edf3; --muted: #a9b3be; --pen: #e5ad62; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .name { animation: none; }
+      .name, .smile { animation: none; }
     }
   </style>
-  <text class="name" x="2" y="79">Shivam Singh</text>
+  <text class="hello" x="2" y="45">Hi, I’m</text>
+  <g class="face" transform="translate(160 30) rotate(-9)" aria-hidden="true">
+    <path d="M-14 -1C-14 -8 -8 -14 -1 -14C7 -15 14 -9 14 -1C15 7 9 13 1 14C-7 14 -14 9 -14 -1Z" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M-5 -4v.5m9-.8v.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+    <path class="smile" d="M-6 3Q0 10 6 2" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text class="name" x="2" y="132">Shivam Singh</text>
 </svg>
