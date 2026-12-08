@@ -1,96 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="214" viewBox="0 0 1200 214" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-labelledby="title">
   <title id="title">Shivam Singh</title>
-  <desc id="description">The name Shivam Singh appears letter by letter, followed by a cyan and violet highlight.</desc>
-  <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#0b1627"/>
-      <stop offset=".54" stop-color="#11152b"/>
-      <stop offset="1" stop-color="#1b1430"/>
-    </linearGradient>
-    <radialGradient id="blue" gradientUnits="userSpaceOnUse" cx="355" cy="82" r="345">
-      <stop stop-color="#11a8d0" stop-opacity=".20"/>
-      <stop offset="1" stop-color="#11a8d0" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="868" cy="112" r="320">
-      <stop stop-color="#9461f5" stop-opacity=".23"/>
-      <stop offset="1" stop-color="#9461f5" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="type" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#f7fdff"/>
-      <stop offset=".42" stop-color="#ecf6ff"/>
-      <stop offset="1" stop-color="#c5b2ff"/>
-    </linearGradient>
-    <linearGradient id="accent">
-      <stop stop-color="#6ce7ff" stop-opacity="0"/>
-      <stop offset=".27" stop-color="#6ce7ff"/>
-      <stop offset=".73" stop-color="#be8aff"/>
-      <stop offset="1" stop-color="#be8aff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="glint">
-      <stop stop-color="#edfeff" stop-opacity="0"/>
-      <stop offset=".50" stop-color="#edfeff" stop-opacity=".87"/>
-      <stop offset="1" stop-color="#edfeff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="rim">
-      <stop stop-color="#75e5ff" stop-opacity=".34"/>
-      <stop offset=".5" stop-color="#8799d1" stop-opacity=".15"/>
-      <stop offset="1" stop-color="#c398ff" stop-opacity=".40"/>
-    </linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#94a7e5" fill-opacity=".11"/>
-    </pattern>
-    <clipPath id="frame"><rect x="1" y="1" width="1198" height="212" rx="23"/></clipPath>
-    <mask id="name-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="214">
-      <text x="600" y="131" class="name" fill="white">Shivam Singh</text>
-    </mask>
-  </defs>
   <style>
-    .name { font: 750 86px 'Segoe UI', Arial, sans-serif; text-anchor: middle; letter-spacing: -1.6px; }
-    .name-group { animation: rise .96s cubic-bezier(.22,.75,.24,1) both; }
-    .letter { animation: appear .48s cubic-bezier(.25,.7,.32,1) both; animation-delay: var(--delay); }
-    .underline { transform-origin: 600px 162px; animation: draw .85s .9s cubic-bezier(.2,.8,.2,1) both; }
-    .sweep { opacity: 0; animation: sweep 8s 1.16s ease-in-out infinite; }
-    .left-mark { animation: bring-left .8s ease-out both; }
-    .right-mark { animation: bring-right .8s ease-out both; }
-    @keyframes appear { from { opacity: .06; } to { opacity: 1; } }
-    @keyframes rise { from { transform: translateY(9px); } to { transform: translateY(0); } }
-    @keyframes draw { from { opacity: 0; transform: scaleX(.12); } to { opacity: 1; transform: scaleX(1); } }
-    @keyframes sweep {
-      0% { opacity: 0; transform: translateX(0); }
-      4% { opacity: 1; }
-      19% { opacity: 1; transform: translateX(940px); }
-      23%, 100% { opacity: 0; transform: translateX(940px); }
+    .name {
+      fill: #1f2328;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 86px;
+      font-weight: 700;
+      letter-spacing: -3px;
+      animation: enter 620ms cubic-bezier(.2, .72, .3, 1) both;
     }
-    @keyframes bring-left { from { opacity: .2; transform: translateX(-15px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes bring-right { from { opacity: .2; transform: translateX(15px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes enter {
+      from { opacity: .48; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-color-scheme: dark) {
+      .name { fill: #e6edf3; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .name-group, .letter, .underline, .sweep, .left-mark, .right-mark { animation: none; }
+      .name { animation: none; }
     }
   </style>
-  <g clip-path="url(#frame)">
-    <rect width="1200" height="214" fill="url(#surface)"/>
-    <rect width="1200" height="214" fill="url(#blue)"/>
-    <rect width="1200" height="214" fill="url(#violet)"/>
-    <rect x="33" y="19" width="1134" height="176" fill="url(#dots)"/>
-    <path d="M50 44h55q11 0 19 8l18 18h68M1150 44h-55q-11 0-19 8l-18 18h-68M50 170h55q11 0 19-8l18-18h68M1150 170h-55q-11 0-19-8l-18-18h-68" fill="none" stroke="#93a7dc" stroke-opacity=".21" stroke-linecap="round"/>
-    <g class="left-mark" fill="none" stroke="#6ae4ff" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M236 88l-20 19 20 19" stroke-opacity=".53" stroke-width="2.3"/>
-      <path d="M197 97l-11 10 11 10" stroke-opacity=".19"/>
-    </g>
-    <g class="right-mark" fill="none" stroke="#c493ff" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M964 88l20 19-20 19" stroke-opacity=".56" stroke-width="2.3"/>
-      <path d="M1003 97l11 10-11 10" stroke-opacity=".21"/>
-    </g>
-    <g class="name-group">
-      <text x="600" y="131" class="name" fill="url(#type)"><tspan class="letter" style="--delay:.08s">S</tspan><tspan class="letter" style="--delay:.14s">h</tspan><tspan class="letter" style="--delay:.20s">i</tspan><tspan class="letter" style="--delay:.26s">v</tspan><tspan class="letter" style="--delay:.32s">a</tspan><tspan class="letter" style="--delay:.38s">m</tspan><tspan xml:space="preserve"> </tspan><tspan class="letter" style="--delay:.53s">S</tspan><tspan class="letter" style="--delay:.59s">i</tspan><tspan class="letter" style="--delay:.65s">n</tspan><tspan class="letter" style="--delay:.71s">g</tspan><tspan class="letter" style="--delay:.77s">h</tspan></text>
-    </g>
-    <g mask="url(#name-mask)">
-      <rect class="sweep" x="165" y="43" width="146" height="132" rx="42" fill="url(#glint)"/>
-    </g>
-    <g class="underline">
-      <path d="M360 162h480" stroke="url(#accent)" stroke-width="1.5"/>
-      <circle cx="600" cy="162" r="3" fill="#d5d9ff"/>
-    </g>
-  </g>
-  <rect x="1" y="1" width="1198" height="212" rx="23" fill="none" stroke="url(#rim)"/>
+  <text class="name" x="2" y="79">Shivam Singh</text>
 </svg>
