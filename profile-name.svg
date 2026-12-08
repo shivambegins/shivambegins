@@ -1,32 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="166" viewBox="0 0 1200 166" role="img" aria-labelledby="title">
   <title id="title">Hi, I’m Shivam Singh</title>
   <style>
-    svg { --ink: #1f2328; --muted: #59636e; --pen: #8b5817; }
+    svg { --ink: #1f2328; --muted: #59636e; }
     text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
     .hello { font-size: 43px; font-weight: 525; letter-spacing: -.8px; fill: var(--muted); }
-    .name { font-size: 86px; font-weight: 700; letter-spacing: -3px; fill: var(--ink); animation: enter 540ms 70ms ease-out both; }
-    .face { color: var(--pen); }
-    .smile { stroke-dasharray: 1; animation: draw 380ms 240ms ease-out both; }
-    @keyframes enter {
-      from { opacity: .52; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes draw {
-      from { stroke-dashoffset: 1; }
-      to { stroke-dashoffset: 0; }
+    .wave { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-size: 31px; }
+    .name { font-size: 86px; font-weight: 700; letter-spacing: -3px; fill: var(--ink); }
+    .letter { animation: reveal 250ms ease-out both; animation-delay: calc(85ms + var(--step) * 56ms); }
+    @keyframes reveal {
+      from { opacity: .12; }
+      to { opacity: 1; }
     }
     @media (prefers-color-scheme: dark) {
-      svg { --ink: #e6edf3; --muted: #a9b3be; --pen: #e5ad62; }
+      svg { --ink: #e6edf3; --muted: #a9b3be; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .name, .smile { animation: none; }
+      .letter { animation: none; }
     }
   </style>
   <text class="hello" x="2" y="45">Hi, I’m</text>
-  <g class="face" transform="translate(160 30) rotate(-9)" aria-hidden="true">
-    <path d="M-14 -1C-14 -8 -8 -14 -1 -14C7 -15 14 -9 14 -1C15 7 9 13 1 14C-7 14 -14 9 -14 -1Z" fill="none" stroke="currentColor" stroke-width="2"/>
-    <path d="M-5 -4v.5m9-.8v.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-    <path class="smile" d="M-6 3Q0 10 6 2" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  </g>
-  <text class="name" x="2" y="132">Shivam Singh</text>
+  <text class="wave" x="146" y="43" aria-hidden="true">👋</text>
+  <text class="name" x="2" y="132"><tspan class="letter" style="--step:0">S</tspan><tspan class="letter" style="--step:1">h</tspan><tspan class="letter" style="--step:2">i</tspan><tspan class="letter" style="--step:3">v</tspan><tspan class="letter" style="--step:4">a</tspan><tspan class="letter" style="--step:5">m</tspan><tspan xml:space="preserve"> </tspan><tspan class="letter" style="--step:7">S</tspan><tspan class="letter" style="--step:8">i</tspan><tspan class="letter" style="--step:9">n</tspan><tspan class="letter" style="--step:10">g</tspan><tspan class="letter" style="--step:11">h</tspan></text>
 </svg>
