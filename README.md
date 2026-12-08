@@ -6,6 +6,8 @@ I build web APIs and real-time apps with Django and Node.js. I'm open to softwar
 
 [Portfolio](https://portfolio-shivamsingh.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/shivam-singh-ab68682a1/) · [Email](mailto:engg.shivamsingh7080@gmail.com)
 
+![Cyan and violet signals flowing along circuit paths around code brackets](./profile-motion.svg)
+
 ## Featured projects
 
 ### [Socialgram](https://github.com/shivambegins/Socialgram)
