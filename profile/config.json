@@ -1,0 +1,156 @@
+{
+  "username": "shivambegins",
+  "name": "SHIVAM",
+  "fullName": "Shivam Singh",
+  "monogram": "SS",
+  "role": "Full-stack developer",
+  "location": "Varanasi, India",
+  "tagline": "B.Tech Computer Science student",
+  "availability": "Open to internships and open-source collaboration",
+  "about": [
+    [
+      "Building an AI task processing platform",
+      "Now"
+    ],
+    [
+      "Learning artificial intelligence",
+      "Ongoing"
+    ],
+    [
+      "Built SocketSundial to spot WebSocket delays",
+      "Dec 2026"
+    ],
+    [
+      "Created Traveller Planner with React",
+      "Sep 2025"
+    ]
+  ],
+  "stack": [
+    [
+      "Python",
+      "Python"
+    ],
+    [
+      "JavaScript",
+      "Javascript"
+    ],
+    [
+      "Java",
+      "Openjdk"
+    ],
+    [
+      "C++",
+      "Cplusplus"
+    ],
+    [
+      "Django",
+      "Django"
+    ],
+    [
+      "Node.js",
+      "Nodedotjs"
+    ],
+    [
+      "Express",
+      "Express"
+    ],
+    [
+      "React",
+      "React"
+    ],
+    [
+      "Tailwind",
+      "Tailwindcss"
+    ],
+    [
+      "PostgreSQL",
+      "Postgresql"
+    ],
+    [
+      "MongoDB",
+      "Mongodb"
+    ],
+    [
+      "Firebase",
+      "Firebase"
+    ],
+    [
+      "Git",
+      "Git"
+    ],
+    [
+      "Docker",
+      "Docker"
+    ],
+    [
+      "Linux",
+      "Linux"
+    ],
+    [
+      "WebRTC",
+      "Webrtc"
+    ]
+  ],
+  "projects": [
+    {
+      "repo": "SocketSundial",
+      "title": "SocketSundial",
+      "description": "Find gaps and bursts in WebSocket traffic from a HAR file, offline.",
+      "language": "JavaScript",
+      "tags": [
+        "Node.js",
+        "CLI",
+        "WebSockets"
+      ]
+    },
+    {
+      "repo": "Socialgram",
+      "title": "Socialgram",
+      "description": "Share posts, chat in groups and make live voice and video calls.",
+      "language": "HTML",
+      "tags": [
+        "Django",
+        "Channels",
+        "WebRTC"
+      ]
+    },
+    {
+      "repo": "Traveller-Planner",
+      "title": "Traveller Planner",
+      "description": "Plan and save trips based on your budget, interests and destination.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Firebase",
+        "Gemini"
+      ]
+    },
+    {
+      "repo": "Gitsort",
+      "title": "Gitsort",
+      "description": "Explore my solutions to problems with strings, arrays and trees.",
+      "language": "C++",
+      "tags": [
+        "Algorithms",
+        "Data structures"
+      ]
+    }
+  ],
+  "links": [
+    [
+      "GitHub",
+      "Github",
+      "https://github.com/shivambegins"
+    ],
+    [
+      "LinkedIn",
+      "Linkedin",
+      "https://www.linkedin.com/in/shivam-singh-ab68682a1/"
+    ],
+    [
+      "Email",
+      "Gmail",
+      "mailto:engg.shivamsingh7080@gmail.com"
+    ]
+  ]
+}
