@@ -2,19 +2,25 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><img width="100%" src="./profile/cards/header-light.svg" alt="Shivam Singh · Full-stack developer · B.Tech Computer Science student · Varanasi, India"></picture></p>
 
+<p align="center">I build real-time apps and developer tools with Django, Node.js and WebSockets.</p>
+
+<p align="center"><a href="https://github.com/shivambegins/SocketSundial#try-it-in-a-minute"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/demo-1-dark.svg"><img width="49%" src="./profile/cards/demo-1-light.svg" alt="Try SocketSundial · Offline demo guide"></picture></a> <a href="https://socialgram-ijnh.onrender.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/demo-2-dark.svg"><img width="49%" src="./profile/cards/demo-2-light.svg" alt="Open Socialgram · Live app · Sign-in required"></picture></a></p>
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><img width="100%" src="./profile/cards/about-light.svg" alt="Open to internships and open-source collaboration. Building an AI task processing platform. Learning artificial intelligence. Built SocketSundial to spot WebSocket delays. Created Traveller Planner with React"></picture></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img width="100%" src="./profile/cards/stack-light.svg" alt="Tech stack · Python, JavaScript, Java, C++, Django, Node.js, Express, React, Tailwind, PostgreSQL, MongoDB, Firebase, Git, Docker, Linux, WebRTC"></picture></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img width="49%" src="./profile/cards/stats-light.svg" alt="Commits 101 · PRs 3 · Issues 0 · Stars 1 · Repos 17"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img width="49%" src="./profile/cards/languages-light.svg" alt="Languages by byte size · HTML 50% · JavaScript 23% · Python 17% · TypeScript 4% · Jupyter Notebook 3% · Other 3%"></picture></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><img width="100%" src="./profile/cards/streak-light.svg" alt="14 Dec 2025 - 15 Dec 2026 · 121 contributions · Current streak 3 days · Longest streak 3 days"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg"><img width="100%" src="./profile/cards/projects-light.svg" alt="Featured projects"></picture></p>
 
 <p align="center"><a href="https://github.com/shivambegins/SocketSundial"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><img width="49%" src="./profile/cards/project-1-light.svg" alt="SocketSundial · Find gaps and bursts in WebSocket traffic from a HAR file, offline."></picture></a> <a href="https://github.com/shivambegins/Socialgram"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><img width="49%" src="./profile/cards/project-2-light.svg" alt="Socialgram · Share posts, chat in groups and make live voice and video calls."></picture></a></p>
 
 <p align="center"><a href="https://github.com/shivambegins/Traveller-Planner"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><img width="49%" src="./profile/cards/project-3-light.svg" alt="Traveller Planner · Plan and save trips based on your budget, interests and destination."></picture></a> <a href="https://github.com/shivambegins/Gitsort"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><img width="49%" src="./profile/cards/project-4-light.svg" alt="Gitsort · Explore my solutions to problems with strings, arrays and trees."></picture></a></p>
+
+<p align="center"><a href="https://github.com/django/channels/pull/2245"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/contribution-dark.svg"><img width="100%" src="./profile/cards/contribution-light.svg" alt="django/channels #2245 · Open. My patch keeps URL path parameters intact in HTTP and WebSocket tests. Before: /rooms/blue room. With patch: /rooms/blue room;version=2."></picture></a></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><img width="100%" src="./profile/cards/stack-light.svg" alt="Tech stack · Python, JavaScript, Java, C++, Django, Node.js, Express, React, Tailwind, PostgreSQL, MongoDB, Firebase, Git, Docker, Linux, WebRTC"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><img width="49%" src="./profile/cards/stats-light.svg" alt="Commits 102 · PRs 3 · Issues 0 · Stars 1 · Repos 17"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><img width="49%" src="./profile/cards/languages-light.svg" alt="Languages by byte size · HTML 50% · JavaScript 23% · Python 17% · TypeScript 4% · Jupyter Notebook 3% · Other 3%"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><img width="100%" src="./profile/cards/streak-light.svg" alt="14 Dec 2025 - 15 Dec 2026 · 122 contributions · Current streak 3 days · Longest streak 3 days"></picture></p>
 
 <p align="center"><a href="https://github.com/shivambegins"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-github-dark.svg"><img width="32%" src="./profile/cards/link-github-light.svg" alt="GitHub"></picture></a> <a href="https://www.linkedin.com/in/shivam-singh-ab68682a1/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-linkedin-dark.svg"><img width="32%" src="./profile/cards/link-linkedin-light.svg" alt="LinkedIn"></picture></a> <a href="mailto:engg.shivamsingh7080@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-gmail-dark.svg"><img width="32%" src="./profile/cards/link-gmail-light.svg" alt="Email"></picture></a></p>
 
