@@ -88,7 +88,7 @@ export function drawing(mode) {
 
   async function frame(width, height, label, body) {
     const letters = Array.from(new Set([...body.matchAll(/<text [^>]*>(.*?)<\/text>/g)]
-      .map(m => m[1]).join('').replaceAll('&amp;', '&').replaceAll('&gt;', '>').replaceAll('&lt;', '<')))
+      .map(m => m[1].replace(/<[^>]+>/g, '')).join('').replaceAll('&amp;', '&').replaceAll('&gt;', '>').replaceAll('&lt;', '<')))
       .sort().join('');
     if (!fonts.has(letters)) fonts.set(letters, await subset(font, letters, { targetFormat: 'woff' }));
     const b64 = fonts.get(letters).toString('base64');

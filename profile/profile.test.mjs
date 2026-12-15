@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { shares, streaks, example } from './metrics.mjs';
-import { collect } from './fetch.mjs';
+import { collect, pullStatus } from './fetch.mjs';
 import { esc, pixel } from './art.mjs';
 
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
@@ -53,6 +53,23 @@ test('fetch accumulates pages without counting the contribution calendar twice',
   assert.equal(snapshot.commits, 12);
 });
 
+test('a closed PR only reads as merged when GitHub supplies a merge date', async () => {
+  for (const [state, draft, merged_at, expected] of [
+    ['open', false, null, 'Open'], ['open', true, null, 'Draft'],
+    ['closed', false, null, 'Closed'], ['closed', false, '2026-01-01', 'Merged']
+  ]) {
+    const response = { state, draft, merged_at, user: { login: config.username } };
+    const status = await pullStatus(config.contribution, config.username, 'test', async () => Response.json(response));
+    assert.equal(status, expected);
+  }
+});
+
+test('unknown or unrelated PRs do not get a status label', async () => {
+  const check = response => pullStatus(config.contribution, config.username, 'test', async () => response);
+  assert.equal(await check(new Response(null, { status: 403 })), null);
+  assert.equal(await check(Response.json({ state: 'open', user: {login: 'other'} })), null);
+});
+
 test('pixel initials stay separate and SVG labels escape markup', () => {
   assert.equal(pixel('SS', 5, 0), false);
   assert.equal(pixel('SS', 7, 0), true);
@@ -62,14 +79,17 @@ test('pixel initials stay separate and SVG labels escape markup', () => {
 test('all cards are paired, accessible, self-contained and readable without motion', async () => {
   const md = await read('README.md');
   const files = [...md.matchAll(/\.\/profile\/cards\/([\w-]+\.svg)/g)].map(m => m[1]);
-  assert.equal(new Set(files).size, (8 + config.projects.length + config.links.length) * 2);
+  assert.equal(new Set(files).size, (9 + config.demos.length + config.projects.length + config.links.length) * 2);
   assert.equal((md.match(/<picture>/g) || []).length * 2, files.length);
   assert.equal((md.match(/ alt="[^"]+"/g) || []).length * 2, files.length);
   for (const file of files) {
     const svg = await read('profile/cards/' + file);
     assert.match(svg, /prefers-reduced-motion:no-preference/);
     assert.match(svg, /data:font\/woff;base64,/);
-    assert.doesNotMatch(svg, /<script|<foreignObject|href=|NaN|undefined|Infinity|url\(http/);
+    assert.doesNotMatch(svg, /<script|<foreignObject|href=|url\(http/);
+    // A valid embedded font can contain the literal string "NaN" in base64.
+    const markup = svg.replace(/data:font\/woff;base64,[A-Za-z0-9+/=]+/g, '');
+    assert.doesNotMatch(markup, /NaN|undefined|Infinity/);
     if (process.env.GITHUB_ACTIONS) assert.doesNotMatch(svg, /Sample data/);
     const image = await sharp(Buffer.from(svg)).metadata();
     assert.equal(image.format, 'svg');
@@ -77,12 +97,16 @@ test('all cards are paired, accessible, self-contained and readable without moti
   }
 });
 
-test('all selected projects and contact methods are separate links', async () => {
+test('demos, repositories, contribution and contact methods are separate links', async () => {
   const md = await read('README.md');
   const urls = [...md.matchAll(/<a href="([^"]+)">/g)].map(m => m[1]);
   assert.deepEqual(urls, [
+    ...config.demos.map(d => esc(d.url)),
     ...config.projects.map(p => 'https://github.com/' + config.username + '/' + p.repo),
+    `https://github.com/${config.contribution.repo}/pull/${config.contribution.number}`,
     ...config.links.map(([, , href]) => esc(href))
   ]);
   assert.ok(urls.every(url => /^(https:\/\/|mailto:)/.test(url)));
+  assert.ok(md.includes(esc(config.intro)));
+  assert.ok(md.indexOf('project-1-dark') < md.indexOf('stats-dark'));
 });

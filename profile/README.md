@@ -1,6 +1,8 @@
 # Profile cards
 
-Edit [config.json](config.json) for the name, initials, location, bio, stack, four projects and contact links. The short hashes in the bio are generated from the text of each entry. They are decorative and do not refer to repository commits.
+Edit [config.json](config.json) for the name, initials, location, introduction, demo links, bio, stack, four projects, featured pull request and contact links. The short hashes in the bio are generated from the text of each entry. They are decorative and do not refer to repository commits.
+
+The featured patch compares the path a test receives before and after the proposed change. Each refresh checks the status of that specific pull request on GitHub. If the lookup fails or the author differs, the renderer leaves out the status and keeps the link.
 
 ## Preview
 

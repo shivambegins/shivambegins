@@ -5,7 +5,7 @@ import { shares, streaks, example } from './metrics.mjs';
 
 const dir = new URL('./', import.meta.url);
 const config = JSON.parse(await readFile(new URL('config.json', dir)));
-const { username, name, monogram, projects, links, about, stack } = config;
+const { username, name, monogram, projects, links, about, stack, demos, contribution: pr } = config;
 if (!/^[A-Z]{1,8}$/.test(name) || !/^[A-Z]{2}$/.test(monogram)) throw Error('Use 1-8 capital letters and two initials');
 const data = await readFile(new URL('data/github.json', dir), 'utf8').then(JSON.parse).catch(error => {
   if (error.code !== 'ENOENT' || process.env.GITHUB_ACTIONS) throw error;
@@ -66,6 +66,41 @@ for (const mode of ['dark', 'light']) {
   header += text(1230, 73, 23, config.location, c.sub, 'end');
   header += group(text(427, 319, 36, config.role) + text(427, 365, 26, config.tagline, c.sub), 'type', 400);
   await save('header', 1280, 420, [config.fullName, config.role, config.tagline, config.location].join(' · '), header);
+
+  // A separate image per destination keeps the entire card clickable on GitHub.
+  const arrow = `<path d="M558 74l28-28m-24 0h24v24" stroke="${c.red}" stroke-width="4" fill="none"/>`;
+  for (const [i, demo] of demos.entries()) {
+    let symbol = '';
+    if (demo.icon === 'trace') {
+      [2, 4, 7, 3, 1, 5, 2].forEach((n, x) => {
+        for (let y = 0; y < n; y++) {
+          symbol += dot(35 + x * 9, 59 + (y - (n - 1) / 2) * 9, 7, c.red, 'pop', x * 112 + y * 36);
+        }
+      });
+    } else {
+      symbol = `<path d="M38 36h56v43H64L50 92V79H38Z" stroke="${c.red}" stroke-width="4" stroke-linejoin="round" fill="none"/>`;
+      for (let j = 0; j < 3; j++) symbol += dot(49 + j * 13, 53, 8, c.red, 'pop', j * 190);
+    }
+    const action = symbol + text(126, 55, 29, demo.title) + text(126, 91, 22, demo.hint, c.sub) + arrow;
+    await save('demo-' + (i + 1), 630, 126, demo.title + ' · ' + demo.hint, action, demo.url);
+  }
+
+  const status = data.pull?.repo === pr.repo && data.pull.number === pr.number ? data.pull.status : null;
+  const reference = `${pr.repo} #${pr.number}`;
+  const caption = status ? reference + ' · ' + status : reference;
+  let patch = title('Open source', caption + '   /   View pull request');
+  patch += text(39, 113, 26, pr.summary);
+  patch += box(38, 146, 582, 112, c.cells[0], 14) + box(660, 146, 582, 112, c.cells[0], 14);
+  patch += text(63, 186, 21, 'BEFORE', c.sub) + text(685, 186, 21, 'WITH PATCH', c.red);
+  patch += text(63, 230, 26, pr.before);
+  const common = pr.after.startsWith(pr.before) ? pr.before : '';
+  // Keep the suffix attached even when an image viewer substitutes a different font.
+  const suffix = `<tspan fill="${c.red}">${esc(pr.after.slice(common.length))}</tspan>`;
+  const result = text(685, 230, 26, common).replace('</text>', () => suffix + '</text>');
+  patch += group(result, 'type', 420);
+  await save('contribution', 1280, 294,
+    `${caption}. ${pr.summary} Before: ${pr.before}. With patch: ${pr.after}.`,
+    patch, `https://github.com/${pr.repo}/pull/${pr.number}`);
 
   let history = title('git log --graph', config.availability);
   history += box(53, 117, 4, 58 * (about.length - 1), c.cells[2], 2, 'branch', 0);
@@ -203,9 +238,11 @@ function picture(id, width, preview = '') {
 }
 function markup(preview = '') {
   const buttonWidth = links.length === 4 ? 23 : 32;
-  const rows = [['header'], ['about'], ['stack'], ['stats','languages'], ['streak'], ['projects'],
-    ['project-1','project-2'], ['project-3','project-4'], links.map(([, key]) => 'link-' + key.toLowerCase()), ['footer']];
+  const rows = [['header'], ['intro'], ['demo-1','demo-2'], ['about'], ['projects'],
+    ['project-1','project-2'], ['project-3','project-4'], ['contribution'], ['stack'],
+    ['stats','languages'], ['streak'], links.map(([, key]) => 'link-' + key.toLowerCase()), ['footer']];
   return rows.map(row => {
+    if (row[0] === 'intro') return '<p align="center">' + esc(config.intro) + '</p>';
     const width = row.length === 1 ? 100 : row.length === 2 ? 49 : buttonWidth;
     return '<p align="center">' + row.map(id => picture(id, width, preview)).join(' ') + '</p>';
   }).join('\n\n');

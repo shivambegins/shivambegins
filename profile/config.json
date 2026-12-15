@@ -6,6 +6,28 @@
   "role": "Full-stack developer",
   "location": "Varanasi, India",
   "tagline": "B.Tech Computer Science student",
+  "intro": "I build real-time apps and developer tools with Django, Node.js and WebSockets.",
+  "demos": [
+    {
+      "title": "Try SocketSundial",
+      "hint": "Offline demo guide",
+      "icon": "trace",
+      "url": "https://github.com/shivambegins/SocketSundial#try-it-in-a-minute"
+    },
+    {
+      "title": "Open Socialgram",
+      "hint": "Live app · Sign-in required",
+      "icon": "chat",
+      "url": "https://socialgram-ijnh.onrender.com/"
+    }
+  ],
+  "contribution": {
+    "repo": "django/channels",
+    "number": 2245,
+    "summary": "My patch keeps URL path parameters intact in HTTP and WebSocket tests.",
+    "before": "/rooms/blue room",
+    "after": "/rooms/blue room;version=2"
+  },
   "availability": "Open to internships and open-source collaboration",
   "about": [
     [
